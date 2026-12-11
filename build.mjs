@@ -124,11 +124,9 @@ ${section('soft', `Contributed ${em('To')}`, 'Communities, charities and events 
 ${connect}`, 'index.html');
 
 /* About */
-const proof = Array.from({ length: 20 }, (_, i) => `<li><img src="assets/proof/p${String(i + 1).padStart(2, '0')}.jpg" alt="" loading="lazy"></li>`).join('');
 layout('about.html', `About | ${SITE.name}`, ABOUT.bio[0], `
 ${pageHead(`About ${hl('Me')}`, 'Designer, product builder and Automotive Engineering student in Kano.')}
 ${section('', 'My story', '', `<div class="split"><div data-reveal>${ABOUT.bio.map((p) => `<p>${esc(p)}</p>`).join('')}</div><figure class="portrait" data-reveal><img src="assets/profile.jpg" alt="Ebubechukwu Samuel"></figure></div>`)}
-<div class="ticker photos" aria-label="Photos of Ebubechukwu"><div class="ticker-track"><ul>${proof}</ul><ul aria-hidden="true">${proof}</ul></div></div>
 ${section('', `My ${em('Skills')}`, '', groups)}
 ${section('soft', 'Education', '', `<ul class="certs">${ABOUT.education.map(([a, b]) => `<li><span><strong>${esc(a)}</strong>${esc(b)}</span></li>`).join('')}<li><span><strong>Languages</strong>${ABOUT.languages}</span></li><li><span><strong>Interests</strong>${ABOUT.interests}</span></li></ul>`)}
 ${section('hi', 'What people say', '', quotes)}
