@@ -11,7 +11,7 @@ function setMenu(open) {
 }
 burger.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
 addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
-matchMedia('(min-width:1025px)').addEventListener('change', () => setMenu(false));
+matchMedia('(min-width:861px)').addEventListener('change', () => setMenu(false));
 addEventListener('scroll', () => { if (!nav.classList.contains('open')) nav.classList.toggle('small', scrollY > 40); }, { passive: true });
 
 if ('IntersectionObserver' in window) {
