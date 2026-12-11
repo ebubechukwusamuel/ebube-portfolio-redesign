@@ -100,8 +100,8 @@ module.exports = async function handler(req, res) {
     return res.status(400).json({ error: 'invalid_input' });
   }
 
-  const user = process.env.GMAIL_USER;
-  const pass = (process.env.GMAIL_APP_PASSWORD || '').replace(/\s+/g, '');
+  const user = (process.env.GMAIL_USER || process.env.EMAIL_USER);
+  const pass = ((process.env.GMAIL_APP_PASSWORD || process.env.EMAIL_APP_PASSWORD) || '').replace(/\s+/g, '');
   if (!user || !pass) return res.status(503).json({ error: 'not_configured' });
 
   try {

@@ -2,7 +2,7 @@
 // Style rule: no em dashes or en dashes anywhere (the build fails if one slips in).
 
 export const SITE = {
-  url: 'https://ebubechukwu-portfolio.vercel.app',
+  url: 'https://ebubesamuel.vercel.app',
   name: 'Ebubechukwu Samuel',
   short: 'Ebube.',
   title: 'AI Product Builder, Brand and Product Designer',
@@ -41,6 +41,10 @@ export const PROJECTS = [
     summary: 'A concept email app that brings Gmail and Outlook together, designed mobile first for phone, tablet and desktop.',
     overview: 'Confluo is a self-started concept that combines mail, calendar, contacts, tasks, notes, files and chat in one app. I took it through research, user flows, brand identity, wireframes, high-fidelity design in light and dark, motion and developer handoff, then began building it with Expo and TypeScript.',
     tags: ['Product Design', 'Figma', 'Brand Identity', 'React Native', 'Expo', 'TypeScript'],
+    challenge: 'People keep more than one inbox, and every app handles it differently. Switching between Gmail and Outlook means switching apps, habits and layouts, while calendar, contacts and tasks live somewhere else again.',
+    approach: 'One calm, fast app that feels familiar on day one. Lists are flat and dense, colour is quiet, and mail, calendar, contacts, tasks, notes, files and chat are one tap away.',
+    decisions: ['Replaced the five bottom tabs with a left drawer, which holds mail folders, labels and six other apps', 'Used patterns people already know from the big mail apps, with Confluo brand colours', 'Made the screens work in light and dark across phone, tablet and desktop', 'After auditing the prototype, added menu items, settings groups and links so more screens could be reached by normal taps'],
+    nextSteps: 'Test with real people, then connect real Gmail and Outlook accounts, followed by sending and receiving.',
     features: ['53 phone screens designed in light and dark', 'Separate tablet and desktop layouts', 'Clickable Figma prototype and motion notes', 'Web preview running on sample data'],
     caseNote: 'This is a concept in progress. It runs on sample data and has not yet been tested with users.',
     links: [{ label: 'Open the web preview', url: 'https://confluo.expo.app' }] },
