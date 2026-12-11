@@ -164,12 +164,12 @@ dialog{border:0;padding:0;background:none;margin:auto;max-width:94vw;max-height:
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js [data-reveal]{opacity:1;transform:none}.ticker{overflow-x:auto}}
 .soft .certs span{font:400 .95rem var(--body);letter-spacing:0;text-transform:none;color:var(--muted)}
 @media (max-width:600px){
-.hero-in{grid-template-columns:minmax(0,1fr);padding-block:42px 56px;gap:0}
-.hero h1{font-size:clamp(2.1rem,10vw,3rem);line-height:1.22;font-weight:800;letter-spacing:-.025em}
-.roles{font-size:1.1rem;line-height:1.5;margin-top:40px}
-.roles li:not(:last-child)::after{margin-inline:9px}
-.lead{font-size:1.25rem;line-height:1.6;margin-top:32px;max-width:none}
-.hero .actions{flex-wrap:nowrap;gap:10px;margin-top:38px}
-.hero .actions .btn{flex:1 1 0;justify-content:center;padding:14px 8px;gap:8px;font-size:1rem;white-space:nowrap}
+.hero-in{padding-block:36px 56px}
+.hero h1{font-size:clamp(2.8rem,12.5vw,4rem);line-height:1.1}
+.roles{font-size:1.3rem;line-height:1.7;margin-top:28px}
+.roles li:not(:last-child)::after{margin-inline:10px}
+.lead{font-size:1.25rem;line-height:1.85;margin-top:24px;max-width:none}
+.hero .actions{flex-wrap:nowrap;gap:12px;margin-top:32px}
+.hero .actions .btn{flex:1 1 0;justify-content:center;padding:14px 10px;gap:8px;font-size:.95rem;white-space:nowrap}
 .portrait{margin-top:36px;max-width:100%}
 }
