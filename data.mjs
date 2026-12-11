@@ -5,10 +5,10 @@ export const SITE = {
   url: 'https://ebubechukwu-portfolio.vercel.app',
   name: 'Ebubechukwu Samuel',
   short: 'Ebube.',
-  title: 'AI-Powered Product Designer & Builder',
+  title: 'AI Product Builder, Brand and Product Designer',
   tagline: 'I combine strong visual design with AI-assisted product building to turn ideas into useful digital experiences.',
   description: 'Ebubechukwu Samuel is an AI-powered product designer and builder in Nigeria, with 5+ years of visual design experience. He creates clear product interfaces, brand systems, and working web experiences using Figma and AI-assisted tools.',
-  email: 'ebubechkwu.samuel.com@gmail.com',
+  email: 'ebubechukwu.samuel.com@gmail.com',
   social: [
     { label: 'GitHub', url: 'https://github.com/ebubechukwusamuel' },
     { label: 'LinkedIn', url: 'https://linkedin.com/in/ebubechukwusamuel' },
@@ -37,6 +37,13 @@ export const SERVICES = [
     text: 'Workflow automations and chatbots with n8n, AI and browser automation that save time.' },
 ];
 export const PROJECTS = [
+  { slug: 'confluo', title: 'Confluo', category: 'Product Design', filters: ['design', 'web'],
+    summary: 'A concept email app that brings Gmail and Outlook together, designed mobile first for phone, tablet and desktop.',
+    overview: 'Confluo is a self-started concept that combines mail, calendar, contacts, tasks, notes, files and chat in one app. I took it through research, user flows, brand identity, wireframes, high-fidelity design in light and dark, motion and developer handoff, then began building it with Expo and TypeScript.',
+    tags: ['Product Design', 'Figma', 'Brand Identity', 'React Native', 'Expo', 'TypeScript'],
+    features: ['53 phone screens designed in light and dark', 'Separate tablet and desktop layouts', 'Clickable Figma prototype and motion notes', 'Web preview running on sample data'],
+    caseNote: 'This is a concept in progress. It runs on sample data and has not yet been tested with users.',
+    links: [{ label: 'Open the web preview', url: 'https://confluo.expo.app' }] },
   {
     slug: 'smart-pocket', cover: 'smart-pocket-home.png', shot: true,
     title: 'Smart Pocket', category: 'Product Design', filters: ['design'],
@@ -438,9 +445,9 @@ export const TESTIMONIALS = [
 
 export const ABOUT = {
   bio: [
-    "I'm Ebube, a designer and AI-powered product builder based in Nigeria. I started in graphic and brand design, and now bring that eye for visual detail into digital products. I use Figma and AI coding tools to move from an idea to a working experience.",
-    "I work across brand identity, product UI, and web experiences. I care about making the main action clear, keeping screens visually consistent, and turning designs into something people can use. I'm interested in teams where design decisions and implementation stay close.",
-    "I bring more than five years of visual design experience and a practical interest in AI-assisted product building. I want to make digital products that look considered and work well for the people using them.",
+    "I'm Ebubechukwu, an AI product builder, brand and product designer based in Kano, Nigeria. I combine technology, creativity and problem solving to build useful digital products.",
+    "My background spans AI-assisted product development, UI/UX design, brand identity, graphic design, front-end development and automation. I have worked with creative agencies, organisations and my own independent products.",
+    "I use modern AI coding tools, React, Next.js, TypeScript, React Native and automation platforms to turn ideas into working apps, websites and workflows.",
   ],
   skills: [
     ['Presentation Design', 'PowerPoint, Keynote, and Google Slides decks built to corporate and consulting standards.'],
@@ -511,4 +518,18 @@ export const FAQS = [
   ["What's the typical turnaround time?", 'Timelines depend on the size of the project. Once I understand what you need, I will give you a realistic schedule before we start.'],
   ['Do you offer revisions?', 'Yes. Revisions are part of the process, and we agree on how many are included before the project starts.'],
   ['How do we get started?', 'Send me a message through the form or email me directly. Tell me about your project, your goals, and your deadline, and I will get back to you.'],
+];
+
+export const CERTS = [
+  { name: 'AI and Automation', by: 'TS Academy', when: 'Oct 2026' },
+  { name: 'Agentic AI Mastery', by: 'Tomide Williams Academy', when: 'Jun 2026' },
+  { name: 'Certificate of Appreciation', by: 'Evolv Africa', when: 'Oct 2025' },
+  { name: 'UX Foundations: Prototyping', by: 'LinkedIn', when: 'Feb 2025' },
+  { name: 'Figma for UX Design', by: 'LinkedIn', when: 'Feb 2025' },
+];
+
+export const GROUPS = [
+  ['Product and design', ['UI/UX design', 'Product design and strategy', 'Wireframing and prototyping', 'Brand identity development', 'Graphic design and visual communication', 'Presentation design']],
+  ['Development', ['AI-assisted product development', 'Front-end development', 'React and Next.js', 'TypeScript', 'React Native and Expo']],
+  ['Automation', ['AI agents and automation', 'n8n workflows', 'Chatbots', 'Browser automation']],
 ];

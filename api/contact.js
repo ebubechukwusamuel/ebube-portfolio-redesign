@@ -2,7 +2,7 @@
 // Sends the contact form to your inbox through your own Gmail account (SMTP), with no packages.
 //
 // Set these in Vercel > Project > Settings > Environment Variables, then redeploy:
-//   GMAIL_USER          the Gmail address that sends the mail, e.g. ebubechkwu.samuel.com@gmail.com
+//   GMAIL_USER          the Gmail address that sends the mail, e.g. ebubechukwu.samuel.com@gmail.com
 //   GMAIL_APP_PASSWORD  a 16 character Google App Password (NOT your normal Gmail password).
 //                       Create one at https://myaccount.google.com/apppasswords (2-Step Verification must be on).
 //   CONTACT_TO          optional, where messages are delivered (default: GMAIL_USER)
@@ -94,6 +94,7 @@ module.exports = async function handler(req, res) {
 
   const name = clean(String(body.name || '').slice(0, 120));
   const email = clean(String(body.email || '').slice(0, 160));
+  const phone = clean(String(body.phone || '').slice(0, 40));
   const message = String(body.message || '').trim().slice(0, 4000);
   if (!name || !EMAIL_RE.test(email) || message.length < 5) {
     return res.status(400).json({ error: 'invalid_input' });
@@ -113,7 +114,7 @@ module.exports = async function handler(req, res) {
       to: clean(process.env.CONTACT_TO || user),
       replyTo: email,
       subject: `New message from ${name}`,
-      text: `Name: ${name}\nEmail: ${email}\n\n${message}\n`,
+      text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || 'not given'}\n\n${message}\n`,
     });
     return res.status(200).json({ ok: true });
   } catch {

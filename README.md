@@ -1,7 +1,7 @@
 # Ebube Samuel, portfolio site
 
 A fast static site (no framework, no dependencies) with a working contact form.
-Pages: Home, About, Projects, one page per project (11), Contact, 404.
+Pages: Home, About, Work, one page per project, Experience, Certifications, Contact, 404.
 
 ## Put it online with Vercel (about 5 minutes)
 
@@ -13,7 +13,7 @@ Pages: Home, About, Projects, one page per project (11), Contact, 404.
    a. In your Google Account turn on 2-Step Verification, then open https://myaccount.google.com/apppasswords
       and create an App Password (name it "Portfolio"). Google shows 16 letters. Copy them.
    b. In Vercel open Project > Settings > Environment Variables and add:
-      - `GMAIL_USER`          ebubechkwu.samuel.com@gmail.com
+      - `GMAIL_USER`          ebubechukwu.samuel.com@gmail.com
       - `GMAIL_APP_PASSWORD`  the 16 letters from step a (spaces are fine)
       - `CONTACT_TO`          optional, where messages are delivered (default: the same Gmail)
    c. Redeploy so the settings take effect.

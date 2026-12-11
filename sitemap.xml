@@ -1,21 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://ebubechukwu-portfolio.vercel.app</loc></url>
-  <url><loc>https://ebubechukwu-portfolio.vercel.app/about</loc></url>
-  <url><loc>https://ebubechukwu-portfolio.vercel.app/projects</loc></url>
-  <url><loc>https://ebubechukwu-portfolio.vercel.app/contact</loc></url>
-  <url><loc>https://ebubechukwu-portfolio.vercel.app/projects/smart-pocket</loc></url>
-  <url><loc>https://ebubechukwu-portfolio.vercel.app/projects/nuvora</loc></url>
-  <url><loc>https://ebubechukwu-portfolio.vercel.app/projects/fundi</loc></url>
-  <url><loc>https://ebubechukwu-portfolio.vercel.app/projects/kredo</loc></url>
-  <url><loc>https://ebubechukwu-portfolio.vercel.app/projects/flowtrack</loc></url>
-  <url><loc>https://ebubechukwu-portfolio.vercel.app/projects/spyglass</loc></url>
-  <url><loc>https://ebubechukwu-portfolio.vercel.app/projects/twitter-automation</loc></url>
-  <url><loc>https://ebubechukwu-portfolio.vercel.app/projects/linkedin-optimizer</loc></url>
-  <url><loc>https://ebubechukwu-portfolio.vercel.app/projects/mazion-brand</loc></url>
-  <url><loc>https://ebubechukwu-portfolio.vercel.app/projects/japalearn</loc></url>
-  <url><loc>https://ebubechukwu-portfolio.vercel.app/projects/tobam-group</loc></url>
-  <url><loc>https://ebubechukwu-portfolio.vercel.app/projects/enibo-albert</loc></url>
-  <url><loc>https://ebubechukwu-portfolio.vercel.app/projects/linkedin-local-nigeria</loc></url>
-  <url><loc>https://ebubechukwu-portfolio.vercel.app/projects/logofolio-2024</loc></url>
+<url><loc>https://ebubechukwu-portfolio.vercel.app/about</loc></url>
+<url><loc>https://ebubechukwu-portfolio.vercel.app/certifications</loc></url>
+<url><loc>https://ebubechukwu-portfolio.vercel.app/contact</loc></url>
+<url><loc>https://ebubechukwu-portfolio.vercel.app/experience</loc></url>
+<url><loc>https://ebubechukwu-portfolio.vercel.app/</loc></url>
+<url><loc>https://ebubechukwu-portfolio.vercel.app/work-confluo</loc></url>
+<url><loc>https://ebubechukwu-portfolio.vercel.app/work-enibo-albert</loc></url>
+<url><loc>https://ebubechukwu-portfolio.vercel.app/work-flowtrack</loc></url>
+<url><loc>https://ebubechukwu-portfolio.vercel.app/work-fundi</loc></url>
+<url><loc>https://ebubechukwu-portfolio.vercel.app/work-japalearn</loc></url>
+<url><loc>https://ebubechukwu-portfolio.vercel.app/work-kredo</loc></url>
+<url><loc>https://ebubechukwu-portfolio.vercel.app/work-linkedin-local-nigeria</loc></url>
+<url><loc>https://ebubechukwu-portfolio.vercel.app/work-linkedin-optimizer</loc></url>
+<url><loc>https://ebubechukwu-portfolio.vercel.app/work-logofolio-2024</loc></url>
+<url><loc>https://ebubechukwu-portfolio.vercel.app/work-mazion-brand</loc></url>
+<url><loc>https://ebubechukwu-portfolio.vercel.app/work-nuvora</loc></url>
+<url><loc>https://ebubechukwu-portfolio.vercel.app/work-smart-pocket</loc></url>
+<url><loc>https://ebubechukwu-portfolio.vercel.app/work-spyglass</loc></url>
+<url><loc>https://ebubechukwu-portfolio.vercel.app/work-tobam-group</loc></url>
+<url><loc>https://ebubechukwu-portfolio.vercel.app/work-twitter-automation</loc></url>
+<url><loc>https://ebubechukwu-portfolio.vercel.app/work</loc></url>
 </urlset>
