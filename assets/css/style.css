@@ -163,18 +163,6 @@ dialog{border:0;padding:0;background:none;margin:auto;max-width:94vw;max-height:
 .photos img{height:230px}.foot-grid{grid-template-columns:1fr 1fr}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.js [data-reveal]{opacity:1;transform:none}.ticker{overflow-x:auto}}
 .soft .certs span{font:400 .95rem var(--body);letter-spacing:0;text-transform:none;color:var(--muted)}
-/* Phone and tablet header: logo on top, links and button below, no burger (matches the reference) */
-@media (max-width:860px){
-.nav{position:static}
-.nav-in{height:auto;flex-wrap:wrap;gap:6px 14px;padding-block:14px 18px}
-.nav.small .nav-in{height:auto}
-.logo{flex:0 0 100%;font-size:3rem;margin-right:0}
-.burger,.nav-cta{display:none}
-.menu,.nav.small .menu{position:static;inset:auto;height:auto;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:16px;width:100%;padding:0;background:none;overflow:visible;visibility:visible;opacity:1}
-.menu a,.open .menu a{transform:none;opacity:1;transition:background-size .25s var(--ease)}
-.menu a:not(.btn){font:500 1.05rem var(--ui);width:auto;padding:0}
-.menu-cta{margin:0 0 0 auto;align-self:center;padding:10px 16px;font-size:.95rem;white-space:nowrap}
-}
 @media (max-width:600px){
 .hero-in{padding-block:36px 56px}
 .hero h1{font-size:clamp(2.8rem,12.5vw,4rem);line-height:1.1}
@@ -184,5 +172,4 @@ dialog{border:0;padding:0;background:none;margin:auto;max-width:94vw;max-height:
 .hero .actions{flex-wrap:nowrap;gap:12px;margin-top:32px}
 .hero .actions .btn{flex:1 1 0;justify-content:center;padding:14px 10px;gap:8px;font-size:.95rem;white-space:nowrap}
 .portrait{margin-top:36px;max-width:100%}
-.menu{gap:10px}.menu a:not(.btn){font-size:.9rem}.menu-cta{padding:8px 11px;font-size:.84rem;gap:0}.menu-cta span{display:none}
 }
