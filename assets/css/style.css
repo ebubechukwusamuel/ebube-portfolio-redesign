@@ -168,7 +168,7 @@ dialog{border:0;padding:0;background:none;margin:auto;max-width:94vw;max-height:
 .hero h1{font-size:clamp(2.8rem,12.5vw,4rem);line-height:1.1}
 .roles{font-size:clamp(.88rem,4vw,1.05rem);line-height:1.7;margin-top:28px}
 .roles li:not(:last-child)::after{margin-inline:8px}
-.lead{font-size:1.25rem;line-height:1.85;margin-top:24px;max-width:none}
+.lead{font-size:clamp(.88rem,4.05vw,1.05rem);line-height:1.75;margin-top:24px;max-width:none}
 .hero .actions{flex-wrap:nowrap;gap:12px;margin-top:32px}
 .hero .actions .btn{flex:1 1 0;justify-content:center;padding:14px 10px;gap:8px;font-size:.95rem;white-space:nowrap}
 .portrait{margin-top:36px;max-width:100%}
