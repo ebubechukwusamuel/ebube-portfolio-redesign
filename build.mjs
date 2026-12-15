@@ -161,8 +161,20 @@ ${footer()}
 `;
 }
 
-const pcard = (p, i = 0) => `<a class="pcard reveal" style="--d:${(i % 2) * 0.08}s" href="/projects/${p.slug}" data-filters="${p.filters.join(' ')}">
-<div class="pimg${p.cover && p.coverOrientation !== 'landscape' ? ' pimg-mobile' : ''}"><img src="/assets/projects/${p.cover || (p.slug + '.jpg')}" alt="${esc(p.title)} ${p.cover ? 'product screen' : p.shot ? 'project cover' : 'cover illustration'}" width="${p.coverOrientation === 'landscape' ? 1440 : p.cover ? 360 : 1600}" height="${p.coverOrientation === 'landscape' ? 860 : p.cover ? 820 : 900}" loading="lazy" decoding="async"></div>
+// Behance covers are loaded straight from Behance so they always match the live project.
+const bcoverUrl = (p, size) => `https://mir-s3-cdn-cf.behance.net/projects/${size}/${p.behanceCover}`;
+const projImg = (p, lazy) => {
+  if (p.behanceCover) {
+    const fb = bcoverUrl(p, 404);
+    return `<img src="${bcoverUrl(p, 808)}" alt="${esc(p.title)} cover" width="1500" height="1173"${lazy ? ' loading="lazy"' : ''} decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fb}'">`;
+  }
+  return `<img src="/assets/projects/${p.cover || (p.slug + '.jpg')}" alt="${esc(p.title)} ${p.cover ? 'product screen' : p.shot ? 'project cover' : 'cover illustration'}" width="${p.coverOrientation === 'landscape' ? 1440 : p.cover ? 360 : 1600}" height="${p.coverOrientation === 'landscape' ? 860 : p.cover ? 820 : 900}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
+};
+// Projects that live on Behance open the Behance project directly in a new tab.
+const plink = (p) => p.behance ? `href="${esc(p.behance)}" target="_blank" rel="noopener noreferrer"` : `href="/projects/${p.slug}"`;
+
+const pcard = (p, i = 0) => `<a class="pcard reveal" style="--d:${(i % 2) * 0.08}s" ${plink(p)} data-filters="${p.filters.join(' ')}">
+<div class="pimg${p.cover && p.coverOrientation !== 'landscape' ? ' pimg-mobile' : ''}">${projImg(p, true)}</div>
 <div class="pbody"><span class="eyebrow">${esc(p.category)}</span><h3>${esc(p.title)}</h3><p>${esc(p.summary)}</p>
 <div class="tags">${p.tags.slice(0, 2).map((t) => `<span class="tag">${esc(t)}</span>`).join('')}</div></div></a>`;
 
@@ -181,7 +193,7 @@ const VIS = {
 
 // ---------- HOME ----------
 function home() {
-  const marquee = PROJECTS.map((p) => `<a href="/projects/${p.slug}">${esc(p.title)}</a>`).join('');
+  const marquee = PROJECTS.map((p) => `<a ${plink(p)}>${esc(p.title)}</a>`).join('');
   const bento = SERVICES.map((s, i) => `<article class="bcard ${s.size} ${s.dark ? 'dark' : ''} reveal" style="--d:${(i % 3) * 0.08}s;--c1:${s.colors[0]};--c2:${s.colors[1]}"><span class="ibox" style="background:linear-gradient(135deg,${s.colors[0]},${s.colors[1]})">${icon(s.icon)}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></article>`).join('');
   const jsonld = `<script type="application/ld+json">${JSON.stringify({
     '@context': 'https://schema.org', '@type': 'Person', name: SITE.name, jobTitle: SITE.title, url: SITE.url,
@@ -196,7 +208,7 @@ function home() {
 <div class="hero-cta reveal" style="--d:.24s"><a class="btn btn-primary btn-lg" href="/contact">Contact Me</a><a class="textlink" href="/projects">View my work <span aria-hidden="true">&rsaquo;</span></a></div>
 </div></section>
 
-<section class="marquee" aria-label="Selected projects"><div class="marquee-track"><div class="marquee-set">${marquee}</div><div class="marquee-set" aria-hidden="true">${PROJECTS.map((p) => `<a tabindex="-1" href="/projects/${p.slug}">${esc(p.title)}</a>`).join('')}</div></div></section>
+<section class="marquee" aria-label="Selected projects"><div class="marquee-track"><div class="marquee-set">${marquee}</div><div class="marquee-set" aria-hidden="true">${PROJECTS.map((p) => `<a tabindex="-1" ${plink(p)}>${esc(p.title)}</a>`).join('')}</div></div></section>
 
 <section class="tool-ticker" aria-label="Product design and development tools">
   <div class="container">
@@ -297,7 +309,7 @@ function projectPages() {
 <article class="section dark pt-md"><div class="container narrow">
 <a class="textlink back" href="/projects"><span aria-hidden="true">&lsaquo;</span> Back to projects</a>
 <header class="phead reveal"><p class="eyebrow">${esc(p.category)}</p><h1 class="display ptitle">${esc(p.title)}</h1><p class="lead left big">${esc(p.overview)}</p>${btns ? `<div class="pbtns">${btns}</div>` : ''}</header>
-<figure class="hero-img reveal"><img src="/assets/projects/${p.cover || (p.slug + '.jpg')}" alt="${esc(p.title)} ${p.cover ? 'product screen' : p.shot ? 'project cover' : 'cover illustration'}" width="${p.coverOrientation === 'landscape' ? 1440 : p.cover ? 360 : 1600}" height="${p.coverOrientation === 'landscape' ? 860 : p.cover ? 820 : 900}" decoding="async"><figcaption>${p.caption ? esc(p.caption) : p.shot ? '' : 'Cover illustration.'}${design && p.links.some((l) => l.url.includes('behance.net')) ? ' See the full project on Behance.' : ''}</figcaption></figure>
+<figure class="hero-img reveal">${projImg(p, false)}<figcaption>${p.caption ? esc(p.caption) : (p.shot || p.behanceCover) ? '' : 'Cover illustration.'}${design && p.links.some((l) => l.url.includes('behance.net')) ? ' See the full project on Behance.' : ''}</figcaption></figure>
 
 ${p.challenge ? `<section class="pblock reveal"><h2>Problem space</h2><p>${esc(p.challenge)}</p></section>` : ''}
 ${p.approach ? `<section class="pblock reveal"><h2>Design approach</h2><p>${esc(p.approach)}</p></section>` : ''}
@@ -313,7 +325,7 @@ ${p.scopeNote ? `<section class="pblock reveal"><h2>What I chose not to ship yet
 <div class="r">${next ? `<a href="/projects/${next.slug}"><small>Next</small><strong>${esc(next.title)} <span aria-hidden="true">&rsaquo;</span></strong></a>` : ''}</div>
 </nav></div></article>
 ${cta('Want something like this?')}`;
-    write(`projects/${p.slug}/index.html`, layout({ title: p.title, desc: p.overview, path: `/projects/${p.slug}`, active: '/projects', body, og: `/assets/projects/${p.cover || (p.slug + '.jpg')}` }));
+    write(`projects/${p.slug}/index.html`, layout({ title: p.title, desc: p.overview, path: `/projects/${p.slug}`, active: '/projects', body, og: p.behanceCover ? '/assets/og-image.jpg' : `/assets/projects/${p.cover || (p.slug + '.jpg')}` }));
   });
 }
 
