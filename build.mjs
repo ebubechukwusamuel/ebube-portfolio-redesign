@@ -112,6 +112,9 @@ function footer() {
 }
 
 function layout({ title, desc, path: p, active, body, og = '/assets/og-image.jpg', jsonld = '', noindex = false }) {
+  const wide = og === '/assets/og-image.jpg' || og === '/assets/og-book.jpg';
+  const ogW = wide ? 1200 : 1600;
+  const ogH = wide ? 630 : 900;
   const full = title === SITE.name ? `${SITE.name} | ${SITE.title}` : `${title} | ${SITE.name}`;
   const url = SITE.url + (p === '/' ? '' : p);
   return `<!doctype html>
@@ -129,8 +132,8 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE.url}${og}">
-<meta property="og:image:width" content="${og === '/assets/og-image.jpg' ? 1200 : 1600}">
-<meta property="og:image:height" content="${og === '/assets/og-image.jpg' ? 630 : 900}">
+<meta property="og:image:width" content="${ogW}">
+<meta property="og:image:height" content="${ogH}">
 <meta property="og:image:alt" content="${esc(full)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(full)}">
@@ -339,16 +342,53 @@ function contact() {
 }
 
 // ---------- 404, SEO, icon ----------
+function book() {
+  const body = `
+<section class="section dark pt-lg"><div class="container">
+<div class="bookgrid">
+<div class="bk-head reveal"><p class="eyebrow">Free book, 42 pages</p><h1 class="display xl">No Laptop Needed.</h1>
+<p class="lead left">Learn to design, ship and automate real work from your phone, using Claude. Made for students, beginners and designers adding AI.</p></div>
+<div class="formcard reveal bk-form" style="--d:.08s"><h2>Get your free copy</h2><p class="m">Fill this in and the book lands in your inbox in seconds.</p>
+<form id="book-form" novalidate>
+<label>Name<input name="name" type="text" autocomplete="name" placeholder="Your name" required maxlength="120"></label>
+<label>Email<input name="email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com" required maxlength="160"></label>
+<label>Phone number (optional)<input name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+234 800 000 0000" maxlength="30"></label>
+<div class="hp" aria-hidden="true"><label>Leave this empty<input name="website" type="text" tabindex="-1" autocomplete="off"></label></div>
+<button class="btn btn-primary btn-lg" type="submit">Send me the book</button>
+<p class="status" id="book-status" role="status" aria-live="polite"></p>
+<p class="fine">No spam. I only use your details to send the book and to share new guides now and then.</p>
+<noscript><p class="status err">Please turn on JavaScript, or email me at <a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a> and I will send the book.</p></noscript>
+</form></div>
+<div class="bk-side reveal" style="--d:.14s">
+<img class="bk-cover" src="/assets/book-cover.jpg" width="900" height="1125" alt="Cover of the book No Laptop Needed by Ebubechukwu Samuel" loading="eager">
+<h2 class="faqh">What is inside</h2>
+<ul class="blist">
+<li>Design a real product on your phone, from idea to screens</li>
+<li>Put it online and share it with a client, all without a laptop</li>
+<li>Four automations: daily job drafts, scheduled Instagram posts, email follow-ups and client outreach</li>
+<li>Copy and paste prompts for every step</li>
+<li>Works on an Android phone and the free Claude plan</li>
+</ul></div>
+</div></div></section>
+<div class="modal" id="book-modal" hidden role="dialog" aria-modal="true" aria-labelledby="bm-title"><div class="modal-card">
+<div class="modal-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5 5L20 6.5"/></svg></div>
+<h2 id="bm-title">Check your email</h2>
+<p>I just sent No Laptop Needed to <strong id="bm-email"></strong>. If you do not see it in a minute, look in Spam or Promotions.</p>
+<button class="btn btn-primary btn-lg" id="bm-close" type="button">Done</button>
+</div></div>`;
+  write('book/index.html', layout({ title: 'Free book: No Laptop Needed', desc: 'Get the free 42 page guide to designing, shipping and automating real work from your phone with Claude. No laptop needed.', path: '/book', body, og: '/assets/og-book.jpg' }));
+}
+
 function extras() {
   const body = `<section class="section dark pt-lg"><div class="container center"><p class="eyebrow">Error 404</p><h1 class="display xl">Page not found.</h1><p class="lead">The page you are looking for does not exist or has moved.</p><a class="btn btn-primary btn-lg" href="/">Back home</a></div></section>`;
   write('404.html', layout({ title: 'Page not found', desc: 'Page not found.', path: '/404', body, noindex: true }));
-  const urls = ['/', '/about', '/projects', '/contact', ...PROJECTS.map((p) => `/projects/${p.slug}`)];
+  const urls = ['/', '/about', '/projects', '/contact', '/book', ...PROJECTS.map((p) => `/projects/${p.slug}`)];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE.url}${u === '/' ? '' : u}</loc></url>`).join('\n')}\n</urlset>\n`);
   write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
   write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#000"/><text x="32" y="43" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="34" fill="#f5f5f7">E</text><circle cx="50" cy="45" r="4.5" fill="#2997ff"/></svg>\n`);
 }
 
-home(); about(); projects(); projectPages(); contact(); extras();
+home(); about(); projects(); projectPages(); contact(); book(); extras();
 
 // Guard: this site must never contain em dashes or en dashes.
 const bad = [];

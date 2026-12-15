@@ -92,6 +92,45 @@
         .then(function () { btn.disabled = false; });
     });
   }
+
+  // Book download form
+  var bform = d.getElementById('book-form');
+  if (bform) {
+    var bstatus = d.getElementById('book-status');
+    var bbtn = bform.querySelector('button[type=submit]');
+    var modal = d.getElementById('book-modal');
+    var bmEmail = d.getElementById('bm-email');
+    var bmClose = d.getElementById('bm-close');
+    var BRE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    var bsay = function (msg, cls) { bstatus.className = 'status ' + (cls || ''); bstatus.textContent = msg; };
+    var closeModal = function () { modal.hidden = true; d.body.style.overflow = ''; bbtn.focus(); };
+    bmClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeModal(); });
+    d.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+    bform.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var data = { name: bform.name.value.trim(), email: bform.email.value.trim(), phone: bform.phone.value.trim(), website: bform.website.value };
+      var bad = [];
+      if (!data.name) bad.push(bform.name);
+      if (!BRE.test(data.email)) bad.push(bform.email);
+      [bform.name, bform.email].forEach(function (f) { f.setAttribute('aria-invalid', String(bad.indexOf(f) > -1)); });
+      if (bad.length) { bsay('Please enter your name and a valid email.', 'err'); bad[0].focus(); return; }
+      bbtn.disabled = true; bsay('Sending your book...');
+      fetch('/api/get-book', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
+        .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, body: j }; }); })
+        .then(function (res) {
+          if (!res.ok) throw new Error(res.body && res.body.error || 'failed');
+          bmEmail.textContent = data.email;
+          bform.reset(); bsay('');
+          modal.hidden = false; d.body.style.overflow = 'hidden'; bmClose.focus();
+        })
+        .catch(function () {
+          bstatus.className = 'status err';
+          bstatus.innerHTML = 'Sorry, that did not send. Please email me at <a href="mailto:ebubechkwu.samuel.com@gmail.com">ebubechkwu.samuel.com@gmail.com</a> and I will send the book.';
+        })
+        .then(function () { bbtn.disabled = false; });
+    });
+  }
 })();
 
 (function(){var v=document.querySelectorAll('.proof video');if(!v.length)return;
