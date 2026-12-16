@@ -280,12 +280,16 @@ ${ABOUT.bio.map((b) => `<p class="lead left">${esc(b)}</p>`).join('')}
 
 ${proofSec}
 
+<section class="section light"><div class="container">
+<div class="shead reveal"><p class="eyebrow">Education and certifications</p><h2 class="display">Always learning.</h2></div>
+<div class="skills">${ABOUT.education.map(([t, d], i) => `<article class="skill reveal" style="--d:${(i % 3) * 0.08}s"><p class="eyebrow sm">Education</p><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}${ABOUT.certifications.map(([t, d], i) => `<article class="skill reveal" style="--d:${((i + ABOUT.education.length) % 3) * 0.08}s"><p class="eyebrow sm">Certification</p><h3>${esc(t)}</h3><p>${esc(d)}</p></article>`).join('')}</div></div></section>
+
 <section class="section light"><div class="container"><div class="trio duo">
 <article class="skill reveal" style="--d:.08s"><p class="eyebrow sm">Languages</p><h3>${esc(ABOUT.languages)}</h3></article>
 <article class="skill reveal" style="--d:.16s"><p class="eyebrow sm">Interests</p><h3>${esc(ABOUT.interests)}</h3></article>
 </div></div></section>
 ${cta("Let's work together.")}`;
-  write('about/index.html', layout({ title: 'About', desc: 'Ebubechukwu Samuel is a freelance designer and developer in Nigeria. See his skills, experience, and the brands and teams he has worked with.', path: '/about', active: '/about', body }));
+  write('about/index.html', layout({ title: 'About', desc: 'Ebubechukwu Samuel is an AI Product Builder and Brand & Product Designer in Kano, Nigeria. See his professional skills, experience, education and certifications.', path: '/about', active: '/about', body }));
 }
 
 // ---------- PROJECTS ----------
