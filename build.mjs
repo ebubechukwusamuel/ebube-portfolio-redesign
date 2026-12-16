@@ -168,7 +168,7 @@ const projImg = (p, lazy) => {
     const fb = bcoverUrl(p, 404);
     return `<img src="${bcoverUrl(p, 808)}" alt="${esc(p.title)} cover" width="1500" height="1173"${lazy ? ' loading="lazy"' : ''} decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='${fb}'">`;
   }
-  return `<img src="/assets/projects/${p.cover || (p.slug + '.jpg')}" alt="${esc(p.title)} ${p.cover ? 'product screen' : p.shot ? 'project cover' : 'cover illustration'}" width="${p.coverOrientation === 'landscape' ? 1440 : p.cover ? 360 : 1600}" height="${p.coverOrientation === 'landscape' ? 860 : p.cover ? 820 : 900}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
+  return `<img src="/assets/projects/${p.cover || (p.slug + '.jpg')}" alt="${esc(p.title)} ${p.behance ? 'cover' : p.cover ? 'product screen' : p.shot ? 'project cover' : 'cover illustration'}" width="${p.coverOrientation === 'landscape' ? 1440 : p.cover ? 360 : 1600}" height="${p.coverOrientation === 'landscape' ? 860 : p.cover ? 820 : 900}"${lazy ? ' loading="lazy"' : ''} decoding="async">`;
 };
 // Projects that live on Behance open the Behance project directly in a new tab.
 const plink = (p) => p.behance ? `href="${esc(p.behance)}" target="_blank" rel="noopener noreferrer"` : `href="/projects/${p.slug}"`;

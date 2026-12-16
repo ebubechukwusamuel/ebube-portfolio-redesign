@@ -381,7 +381,7 @@ export const PROJECTS = [
     tags: ['Brand Identity', 'Logo Design', 'Visual Identity', 'Typography'],
     features: ['Full brand identity system including primary and secondary logos', 'Curated color palette with light and dark mode applications', 'Typography system with header and body pairings', 'Brand guidelines document with usage rules and examples'],
     links: [{ label: 'View on Behance', url: 'https://www.behance.net/gallery/242177593/Mazion-Brand-Identity' }] },
-  { slug: 'japalearn', behance: 'https://www.behance.net/gallery/245222745/JapaLearn-Designs', title: 'JapaLearn Designs', category: 'Design', filters: ['brand', 'design'],
+  { slug: 'japalearn', behance: 'https://www.behance.net/gallery/245222745/JapaLearn-Designs', cover: 'japalearn-designs-cover.jpg', coverOrientation: 'landscape', title: 'JapaLearn Designs', category: 'Design', filters: ['brand', 'design'],
     summary: 'Social media and brand graphics for JapaLearn, a platform that helps people prepare for life abroad.',
     overview: 'Social media and brand graphics for JapaLearn, a platform that helps people prepare for life abroad.',
     tags: ['Graphic Design', 'Social Media', 'Branding', 'EdTech'],
