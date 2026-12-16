@@ -293,15 +293,42 @@ ${cta("Let's work together.")}`;
 }
 
 // ---------- PROJECTS ----------
+const GROUPS = [
+  { key: 'product-design', title: 'Product Design and Development', eyebrow: 'Product work',
+    blurb: 'Apps, dashboards and AI tools I designed and built, from first screen to working product.',
+    colors: ['#2997ff', '#5e5ce6'], match: (p) => p.category !== 'Design',
+    desc: 'Product design and development projects by Ebubechukwu Samuel: mobile and web apps, AI tools, automations and developer tools.' },
+  { key: 'graphic-design', title: 'Graphic and Brand Design', eyebrow: 'Design work',
+    blurb: 'Brand identities, logos, social media graphics and flyers. Each one opens on Behance.',
+    colors: ['#ff9f0a', '#ff375f'], match: (p) => p.category === 'Design',
+    desc: 'Graphic and brand design projects by Ebubechukwu Samuel: brand identities, logos, social media designs and flyers, shown on Behance.' },
+];
+const groupOf = (p) => GROUPS.find((g) => g.match(p));
 function projects() {
+  const picks = GROUPS.map((g, i) => {
+    const items = PROJECTS.filter(g.match);
+    const thumbs = items.slice(0, 3).map((p) => `<span class="pk-th">${projImg(p, true)}</span>`).join('');
+    return `<a class="pick reveal" style="--d:${i * 0.1}s;--c1:${g.colors[0]};--c2:${g.colors[1]}" href="/projects/${g.key}">
+<span class="eyebrow">${esc(g.eyebrow)}</span><h2>${esc(g.title)}</h2><p>${esc(g.blurb)}</p>
+<span class="pk-row">${thumbs}</span>
+<span class="pk-foot"><span class="pk-count">${items.length} projects</span><span class="textlink">View projects <span aria-hidden="true">&rsaquo;</span></span></span></a>`;
+  }).join('');
   const body = `
 <section class="section dark pt-lg"><div class="container">
-<div class="shead reveal"><p class="eyebrow">Some of my Work</p><h1 class="display xl">Projects.</h1></div>
-<div class="filters reveal" role="group" aria-label="Filter projects">${FILTERS.map((f, i) => `<button type="button" class="chipbtn${i === 0 ? ' on' : ''}" data-filter="${f.key}" aria-pressed="${i === 0}">${esc(f.label)}</button>`).join('')}</div>
-<div class="pgrid" id="pgrid">${PROJECTS.map(pcard).join('')}</div>
-<p class="empty" id="empty" hidden>No projects in this category yet.</p></div></section>
+<div class="shead reveal"><p class="eyebrow">Some of my Work</p><h1 class="display xl">Projects.</h1><p class="lead">Choose the kind of work you want to see.</p></div>
+<div class="picks">${picks}</div></div></section>
 ${cta()}`;
-  write('projects/index.html', layout({ title: 'Projects', desc: 'Selected web apps, AI automations, brand identities, and UI designs by Ebubechukwu Samuel.', path: '/projects', active: '/projects', body }));
+  write('projects/index.html', layout({ title: 'Projects', desc: 'Product design and development projects, and graphic and brand design projects, by Ebubechukwu Samuel.', path: '/projects', active: '/projects', body }));
+  GROUPS.forEach((g) => {
+    const items = PROJECTS.filter(g.match);
+    const body2 = `
+<section class="section dark pt-lg"><div class="container">
+<a class="textlink back" href="/projects"><span aria-hidden="true">&lsaquo;</span> All projects</a>
+<div class="shead reveal"><p class="eyebrow">${esc(g.eyebrow)}</p><h1 class="display xl">${esc(g.title)}.</h1></div>
+<div class="pgrid">${items.map(pcard).join('')}</div></div></section>
+${cta()}`;
+    write(`projects/${g.key}/index.html`, layout({ title: g.title, desc: g.desc, path: `/projects/${g.key}`, active: '/projects', body: body2 }));
+  });
 }
 
 function projectPages() {
@@ -311,7 +338,7 @@ function projectPages() {
     const btns = p.links.map((l, k) => `<a class="btn ${k === 0 ? 'btn-primary' : 'btn-ghost'} btn-lg" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${esc(l.label)}</a>`).join('');
     const body = `
 <article class="section dark pt-md"><div class="container narrow">
-<a class="textlink back" href="/projects"><span aria-hidden="true">&lsaquo;</span> Back to projects</a>
+<a class="textlink back" href="/projects/${groupOf(p).key}"><span aria-hidden="true">&lsaquo;</span> Back to ${esc(groupOf(p).title.toLowerCase())}</a>
 <header class="phead reveal"><p class="eyebrow">${esc(p.category)}</p><h1 class="display ptitle">${esc(p.title)}</h1><p class="lead left big">${esc(p.overview)}</p>${btns ? `<div class="pbtns">${btns}</div>` : ''}</header>
 <figure class="hero-img reveal">${projImg(p, false)}<figcaption>${p.caption ? esc(p.caption) : (p.shot || p.behanceCover) ? '' : 'Cover illustration.'}${design && p.links.some((l) => l.url.includes('behance.net')) ? ' See the full project on Behance.' : ''}</figcaption></figure>
 
@@ -398,7 +425,7 @@ function book() {
 function extras() {
   const body = `<section class="section dark pt-lg"><div class="container center"><p class="eyebrow">Error 404</p><h1 class="display xl">Page not found.</h1><p class="lead">The page you are looking for does not exist or has moved.</p><a class="btn btn-primary btn-lg" href="/">Back home</a></div></section>`;
   write('404.html', layout({ title: 'Page not found', desc: 'Page not found.', path: '/404', body, noindex: true }));
-  const urls = ['/', '/about', '/projects', '/contact', '/book', ...PROJECTS.map((p) => `/projects/${p.slug}`)];
+  const urls = ['/', '/about', '/projects', ...GROUPS.map((g) => `/projects/${g.key}`), '/contact', '/book', ...PROJECTS.map((p) => `/projects/${p.slug}`)];
   write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE.url}${u === '/' ? '' : u}</loc></url>`).join('\n')}\n</urlset>\n`);
   write('robots.txt', `User-agent: *\nAllow: /\nSitemap: ${SITE.url}/sitemap.xml\n`);
   write('favicon.svg', `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#000"/><text x="32" y="43" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="700" font-size="34" fill="#f5f5f7">E</text><circle cx="50" cy="45" r="4.5" fill="#2997ff"/></svg>\n`);
