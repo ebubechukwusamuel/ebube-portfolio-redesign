@@ -103,7 +103,7 @@ function footer() {
   const social = SITE.social.map((s) => `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)}</a>`).join('');
   return `<footer class="footer"><div class="container">
 <div class="foot-top">
-<div class="foot-brand"><div class="foot-logo">${esc(SITE.short)}</div><p>AI-powered designer &amp; developer. Building brands, interfaces, and full-stack solutions that make an impact.</p></div>
+<div class="foot-brand"><div class="foot-logo">${esc(SITE.short)}</div><p>AI Product Builder and Brand &amp; Product Designer. Designing brands and digital products, then building them with AI.</p></div>
 <div class="foot-col"><h4>Navigation</h4>${NAV.map(([l, h]) => `<a href="${h}">${l}</a>`).join('')}<a href="/projects">All projects</a></div>
 <div class="foot-col"><h4>Connect</h4><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>${social}</div>
 </div>
